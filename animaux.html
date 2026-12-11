@@ -3,56 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="animaux.js" defer></script>
     <title>Les animaux — Les Grands Prés</title>
 </head>
-<body>
+<body class="page-animal page-animaux">
     <header>
         <a class="header-brand" href="index.html">
-            <img class="logo-coeur" src="icons/logo-coeur.svg" alt="">
+            <svg class="logo-coeur" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 9.5a5.5 5.5 0 019.591-3.676.56.56 0 00.818 0A5.49 5.49 0 0122 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 01-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
             <span class="header-titre">Les Grands Prés</span>
         </a>
         <button class="menu-button" type="button" popovertarget="menu-principal" aria-label="Ouvrir ou fermer le menu">
             <img class="menu-icon" src="icons/menu.svg" alt="">
         </button>
-        <nav id="menu-principal" class="menu-popover" popover>
-            <a href="animaux.html">Les animaux</a>
-            <a href="le-refuge.html">Le refuge</a>
-            <a href="contact.html">Contact</a>
-            <a href="mentions-legales.html">Mentions légales</a>
+        <nav id="menu-principal" class="menu-popover" popover aria-label="Navigation principale">
+            <div class="menu-popover-header">
+                <a class="header-brand" href="index.html">
+                    <svg class="logo-coeur" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 9.5a5.5 5.5 0 019.591-3.676.56.56 0 00.818 0A5.49 5.49 0 0122 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 01-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="header-titre">Les Grands Prés</span>
+                </a>
+                <button class="menu-close" type="button" popovertarget="menu-principal" popovertargetaction="hide" aria-label="Fermer le menu">
+                    <svg class="menu-close-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="menu-popover-links">
+                <a href="index.html">Accueil</a>
+                <a href="animaux.html" aria-current="page">Les animaux</a>
+                <a href="le-refuge.html">Le refuge</a>
+                <a href="contact.html">Contact</a>
+            </div>
         </nav>
     </header>
 
     <main>
-        <nav><a href="index.html">Accueil</a> / <span>Les animaux</span></nav>
+        <nav class="fil-ariane" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a> / <span>Les animaux</span></nav>
         <h1>Les animaux à l’adoption</h1>
-        <p>Tous nos animaux sont identifiés, vaccinés et, à partir de six mois, stérilisés. Les frais d’adoption couvrent une partie de ces soins.</p>
+        <p class="animaux-introduction">Tous nos animaux sont identifiés, vaccinés et, à partir de six mois, stérilisés. Les frais d’adoption couvrent une partie de ces soins.</p>
 
-        <form>
+        <form class="filtre-animaux" id="filtre-animaux">
             <fieldset>
                 <legend>Filtrer les animaux</legend>
                 <label for="espece">Espèce</label>
                 <select id="espece" name="espece">
-                    <option>Toutes</option>
-                    <option>Chiens</option>
-                    <option>Chats</option>
-                    <option>Lapins</option>
+                    <option value="">Toutes les espèces</option>
+                    <option value="chien">Chiens</option>
+                    <option value="chat">Chats</option>
+                    <option value="lapin">Lapins</option>
                 </select>
                 <label for="age">Âge</label>
                 <select id="age" name="age">
-                    <option>Tous</option>
-                    <option>Jeune</option>
-                    <option>Adulte</option>
-                    <option>Senior</option>
+                    <option value="">Tous les âges</option>
+                    <option value="jeune">Jeune</option>
+                    <option value="adulte">Adulte</option>
+                    <option value="senior">Senior</option>
                 </select>
                 <button type="submit">Filtrer</button>
             </fieldset>
         </form>
 
-        <p>6 animaux à l’adoption</p>
+        <h2 class="animaux-resultat" id="nombre-animaux" aria-live="polite">6 animaux à l’adoption</h2>
 
-        <section class="grille-cartes">
-            <article class="carte-animal">
+        <section class="grille-cartes" aria-label="Animaux proposés à l’adoption">
+            <article class="carte-animal" data-espece="chien" data-age="adulte">
                 <img class="carte-image" src="medias/item-1-gaia.jpg" alt="Une chienne croisée berger, regard doux">
                 <div class="carte-contenu">
                     <p class="tag">Chienne</p>
@@ -61,7 +82,7 @@
                     <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis septembre 2026</p>
                 </div>
             </article>
-            <article class="carte-animal">
+            <article class="carte-animal" data-espece="chat" data-age="jeune">
                 <img class="carte-image" src="medias/item-2-tic.jpg" alt="Un jeune chat tigré">
                 <div class="carte-contenu">
                     <p class="tag">Chat</p>
@@ -70,7 +91,7 @@
                     <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis novembre 2026</p>
                 </div>
             </article>
-            <article class="carte-animal">
+            <article class="carte-animal" data-espece="lapin" data-age="adulte">
                 <img class="carte-image" src="medias/item-3-biscotte.jpg" alt="Un lapin roux dans l’herbe">
                 <div class="carte-contenu">
                     <p class="tag">Lapine</p>
@@ -79,7 +100,7 @@
                     <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis octobre 2026</p>
                 </div>
             </article>
-            <article class="carte-animal">
+            <article class="carte-animal" data-espece="chien" data-age="senior">
                 <img class="carte-image" src="medias/item-4-hector.jpg" alt="Un vieux chien au museau gris">
                 <div class="carte-contenu">
                     <p class="tag">Chien</p>
@@ -88,7 +109,7 @@
                     <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis mai 2026</p>
                 </div>
             </article>
-            <article class="carte-animal">
+            <article class="carte-animal" data-espece="chat" data-age="adulte">
                 <img class="carte-image" src="medias/item-5-plume.jpg" alt="Une chatte tricolore (écaille)">
                 <div class="carte-contenu">
                     <p class="tag">Chatte</p>
@@ -97,7 +118,7 @@
                     <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis juillet 2026</p>
                 </div>
             </article>
-            <article class="carte-animal">
+            <article class="carte-animal" data-espece="chien" data-age="jeune">
                 <img class="carte-image" src="medias/item-6-rocky.jpg" alt="Un jeune chien qui joue">
                 <div class="carte-contenu">
                     <p class="tag">Chien</p>
@@ -110,19 +131,34 @@
     </main>
 
     <footer>
-        <p>Les Grands Prés</p>
-        <p>Refuge animalier</p>
-        <address>2 chemin des Grands Prés, 25550 Bavans</address>
-        <p>accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
-        <p>Courriel : <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></p>
-        <p>Téléphone : <a href="tel:+33353010022">03 53 01 00 22</a></p>
-        <nav>
-            <a href="animaux.html">Les animaux</a>
-            <a href="le-refuge.html">Le refuge</a>
-            <a href="contact.html">Contact</a>
-            <a href="mentions-legales.html">Mentions légales</a>
+        <div class="footer-logo">
+            <svg class="logo-coeur" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 9.5a5.5 5.5 0 019.591-3.676.56.56 0 00.818 0A5.49 5.49 0 0122 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 01-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="footer-titre">Les Grands Prés</span>
+        </div>
+        <h4 class="titre-footer">Refuge animalier</h4>
+        <address class="text-footer">2 chemin des Grands Prés, 25550 Bavans</address>
+        <p class="text-footer">accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
+        <p class="text-footer footer-contact">
+            <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 7l-8.991 5.727a2 2 0 01-2.009 0L2 7m2-3h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Courriel : <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></span>
+        </p>
+        <p class="text-footer footer-contact">
+            <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.832 16.568a1 1 0 001.213-.303l.355-.465A2 2 0 0117 15h3a2 2 0 012 2v3a2 2 0 01-2 2A18 18 0 012 4a2 2 0 012-2h3a2 2 0 012 2v3a2 2 0 01-.8 1.6l-.468.351a1 1 0 00-.292 1.233 14 14 0 006.392 6.384z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Téléphone : <a href="tel:+33353010022">03 53 01 00 22</a></span>
+        </p>
+        <nav class="footer-nav">
+            <a class="lien-text-basique" href="animaux.html">Les animaux</a>
+            <a class="lien-text-basique" href="le-refuge.html">Le refuge</a>
+            <a class="lien-text-basique" href="contact.html">Contact</a>
+            <a class="lien-text-basique" href="mentions-legales.html">Mentions légales</a>
         </nav>
-        <p>© 2027 Les Grands Prés — association loi 1901</p>
+        <p class="text-footer-jaune">© 2027 Les Grands Prés — association loi 1901</p>
     </footer>
 </body>
 </html>

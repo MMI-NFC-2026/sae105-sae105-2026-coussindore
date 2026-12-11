@@ -9,33 +9,54 @@
     <link rel="stylesheet" href="style.css">
     <title>Accueil — Les Grands Prés</title>
 </head>
-<body>
+<body class="page-accueil">
     <header>
         <a class="header-brand" href="index.html">
-            <img class="logo-coeur" src="icons/logo-coeur.svg" alt="">
+            <svg class="logo-coeur" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 9.5a5.5 5.5 0 019.591-3.676.56.56 0 00.818 0A5.49 5.49 0 0122 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 01-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
             <span class="header-titre">Les Grands Prés</span>
         </a>
         <button class="menu-button" type="button" popovertarget="menu-principal" aria-label="Ouvrir ou fermer le menu">
             <img class="menu-icon" src="icons/menu.svg" alt="">
         </button>
-        <nav id="menu-principal" class="menu-popover" popover>
-            <a href="animaux.html">Les animaux</a>
-            <a href="le-refuge.html">Le refuge</a>
-            <a href="contact.html">Contact</a>
-            <a href="mentions-legales.html">Mentions légales</a>
+        <nav id="menu-principal" class="menu-popover" popover aria-label="Navigation principale">
+            <div class="menu-popover-header">
+                <a class="header-brand" href="index.html">
+                    <svg class="logo-coeur" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 9.5a5.5 5.5 0 019.591-3.676.56.56 0 00.818 0A5.49 5.49 0 0122 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 01-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="header-titre">Les Grands Prés</span>
+                </a>
+                <button class="menu-close" type="button" popovertarget="menu-principal" popovertargetaction="hide" aria-label="Fermer le menu">
+                    <svg class="menu-close-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="menu-popover-links">
+                <a href="index.html" aria-current="page">Accueil</a>
+                <a href="animaux.html">Les animaux</a>
+                <a href="le-refuge.html">Le refuge</a>
+                <a href="contact.html">Contact</a>
+            </div>
         </nav>
     </header>
 
     <main>
-        <section>
-            <p>Refuge animalier</p>
+        <section class="accroche">
+            <p class="tag">Refuge animalier</p>
             <h1>Ils attendent une famille. Et si c’était la vôtre ?</h1>
-            <p>Chiens, chats, lapins : chaque année, près de 300 animaux passent par le refuge. Tous sont soignés, identifiés et vaccinés avant de partir vers un nouveau foyer.</p>
-            <a href="animaux.html">Voir les animaux à adopter</a>
-            <img src="medias/accroche.jpg" alt="Une bénévole et un chien dans un pré, lumière douce.">
+            <p class="accroche-description">Chiens, chats, lapins : chaque année, près de 300 animaux passent par le refuge. Tous sont soignés, identifiés et vaccinés avant de partir vers un nouveau foyer.</p>
+            <a class="bouton-cta" href="animaux.html">
+                Voir les animaux à adopter
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12h14m-7 7l7-7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
         </section>
 
-        <section>
+        <section class="section-accueil">
             <h2>Ils cherchent un foyer</h2>
             <p class="text-basique">Des animaux de tous âges et de tous caractères. Les bénévoles les connaissent bien : demandez-leur conseil.</p>
 
@@ -71,12 +92,12 @@
                 </article>
             </div>
 
-            <a href="animaux.html">Les 6 animaux à l’adoption</a>
+            <a class="bouton-cta" href="animaux.html">Les 6 animaux à l’adoption</a>
         </section>
 
-        <section>
+        <section class="etapes-adoption">
             <h2>Adopter, comment ça se passe ?</h2>
-            <ol>
+            <ol class="liste-etapes">
                 <li>
                     <h4>Vous rencontrez l’animal</h4>
                     <p>Au refuge, aux heures d’ouverture, autant de fois qu’il le faut.</p>
@@ -97,27 +118,47 @@
             <p class="text-gras">Sophie, adoptante en 2023</p>
         </section>
 
-        <section>
+        <section class="famille-accueil">
             <h2>Pas prêt à adopter ? Devenez famille d’accueil</h2>
             <p>Accueillir un animal quelques semaines chez vous, le temps qu’il trouve sa famille, c’est libérer une place au refuge. Nourriture et soins vétérinaires sont pris en charge.</p>
-            <a href="contact.html">Devenir famille d’accueil</a>
+            <a class="bouton-cta" href="contact.html">
+                Devenir famille d’accueil
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12h14m-7 7l7-7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
         </section>
     </main>
 
     <footer>
-        <h4>Les Grands Prés</h4>
-        <h4>Refuge animalier</h4>
-        <address class="text-basique">2 chemin des Grands Prés, 25550 Bavans</address>
+        <div class="footer-logo">
+            <svg class="logo-coeur" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 9.5a5.5 5.5 0 019.591-3.676.56.56 0 00.818 0A5.49 5.49 0 0122 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 01-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="footer-titre">Les Grands Prés</span>
+        </div>
+        <h4 class="titre-footer">Refuge animalier</h4>
+        <address class="text-footer">2 chemin des Grands Prés, 25550 Bavans</address>
         <p class="text-footer">accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
-        <p class="text-footer">Courriel : <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></p>
-        <p class="text-basique">Téléphone : <a href="tel:+33353010022">03 53 01 00 22</a></p>
+        <p class="text-footer footer-contact">
+            <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 7l-8.991 5.727a2 2 0 01-2.009 0L2 7m2-3h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Courriel : <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></span>
+        </p>
+        <p class="text-footer footer-contact">
+            <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.832 16.568a1 1 0 001.213-.303l.355-.465A2 2 0 0117 15h3a2 2 0 012 2v3a2 2 0 01-2 2A18 18 0 012 4a2 2 0 012-2h3a2 2 0 012 2v3a2 2 0 01-.8 1.6l-.468.351a1 1 0 00-.292 1.233 14 14 0 006.392 6.384z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Téléphone : <a href="tel:+33353010022">03 53 01 00 22</a></span>
+        </p>
         <nav class="footer-nav">
             <a class="lien-text-basique" href="animaux.html">Les animaux</a>
             <a class="lien-text-basique" href="le-refuge.html">Le refuge</a>
             <a class="lien-text-basique" href="contact.html">Contact</a>
             <a class="lien-text-basique" href="mentions-legales.html">Mentions légales</a>
         </nav>
-        <p>© 2027 Les Grands Prés — association loi 1901</p>
+        <p class="text-footer-jaune">© 2027 Les Grands Prés — association loi 1901</p>
     </footer>
 </body>
 </html>
