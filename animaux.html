@@ -3,12 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Les animaux — Les Grands Prés</title>
 </head>
 <body>
     <header>
-        <a href="index.html">Les Grands Prés</a>
-        <nav>
+        <a class="header-brand" href="index.html">
+            <img class="logo-coeur" src="icons/logo-coeur.svg" alt="">
+            <span class="header-titre">Les Grands Prés</span>
+        </a>
+        <button class="menu-button" type="button" popovertarget="menu-principal" aria-label="Ouvrir ou fermer le menu">
+            <img class="menu-icon" src="icons/menu.svg" alt="">
+        </button>
+        <nav id="menu-principal" class="menu-popover" popover>
             <a href="animaux.html">Les animaux</a>
             <a href="le-refuge.html">Le refuge</a>
             <a href="contact.html">Contact</a>
@@ -44,48 +51,60 @@
 
         <p>6 animaux à l’adoption</p>
 
-        <section>
-            <article>
-                <p>Chienne</p>
-                <h2><a href="gaia.html">Gaïa</a></h2>
-                <p>Femelle · 4 ans</p>
-                <p>Au refuge depuis septembre 2026</p>
-                <img src="medias/item-1-gaia.jpg" alt="Une chienne croisée berger, regard doux">
+        <section class="grille-cartes">
+            <article class="carte-animal">
+                <img class="carte-image" src="medias/item-1-gaia.jpg" alt="Une chienne croisée berger, regard doux">
+                <div class="carte-contenu">
+                    <p class="tag">Chienne</p>
+                    <h2><a href="gaia.html">Gaïa</a></h2>
+                    <p class="carte-info"><img src="icons/info.svg" alt="">Femelle · 4 ans</p>
+                    <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis septembre 2026</p>
+                </div>
             </article>
-            <article>
-                <p>Chat</p>
-                <h2>Tic</h2>
-                <p>Mâle · 8 mois</p>
-                <p>Au refuge depuis novembre 2026</p>
-                <img src="medias/item-2-tic.jpg" alt="Un jeune chat tigré">
+            <article class="carte-animal">
+                <img class="carte-image" src="medias/item-2-tic.jpg" alt="Un jeune chat tigré">
+                <div class="carte-contenu">
+                    <p class="tag">Chat</p>
+                    <h2>Tic</h2>
+                    <p class="carte-info"><img src="icons/info.svg" alt="">Mâle · 8 mois</p>
+                    <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis novembre 2026</p>
+                </div>
             </article>
-            <article>
-                <p>Lapine</p>
-                <h2>Biscotte</h2>
-                <p>Femelle · 2 ans</p>
-                <p>Au refuge depuis octobre 2026</p>
-                <img src="medias/item-3-biscotte.jpg" alt="Un lapin roux dans l’herbe">
+            <article class="carte-animal">
+                <img class="carte-image" src="medias/item-3-biscotte.jpg" alt="Un lapin roux dans l’herbe">
+                <div class="carte-contenu">
+                    <p class="tag">Lapine</p>
+                    <h2>Biscotte</h2>
+                    <p class="carte-info"><img src="icons/info.svg" alt="">Femelle · 2 ans</p>
+                    <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis octobre 2026</p>
+                </div>
             </article>
-            <article>
-                <p>Chien</p>
-                <h2><a href="hector.html">Hector</a></h2>
-                <p>Mâle · 10 ans</p>
-                <p>Au refuge depuis mai 2026</p>
-                <img src="medias/item-4-hector.jpg" alt="Un vieux chien au museau gris">
+            <article class="carte-animal">
+                <img class="carte-image" src="medias/item-4-hector.jpg" alt="Un vieux chien au museau gris">
+                <div class="carte-contenu">
+                    <p class="tag">Chien</p>
+                    <h2><a href="hector.html">Hector</a></h2>
+                    <p class="carte-info"><img src="icons/info.svg" alt="">Mâle · 10 ans</p>
+                    <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis mai 2026</p>
+                </div>
             </article>
-            <article>
-                <p>Chatte</p>
-                <h2>Plume</h2>
-                <p>Femelle · 6 ans</p>
-                <p>Au refuge depuis juillet 2026</p>
-                <img src="medias/item-5-plume.jpg" alt="Une chatte tricolore (écaille)">
+            <article class="carte-animal">
+                <img class="carte-image" src="medias/item-5-plume.jpg" alt="Une chatte tricolore (écaille)">
+                <div class="carte-contenu">
+                    <p class="tag">Chatte</p>
+                    <h2>Plume</h2>
+                    <p class="carte-info"><img src="icons/info.svg" alt="">Femelle · 6 ans</p>
+                    <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis juillet 2026</p>
+                </div>
             </article>
-            <article>
-                <p>Chien</p>
-                <h2>Rocky</h2>
-                <p>Mâle · 1 an</p>
-                <p>Au refuge depuis décembre 2026</p>
-                <img src="medias/item-6-rocky.jpg" alt="Un jeune chien qui joue">
+            <article class="carte-animal">
+                <img class="carte-image" src="medias/item-6-rocky.jpg" alt="Un jeune chien qui joue">
+                <div class="carte-contenu">
+                    <p class="tag">Chien</p>
+                    <h2>Rocky</h2>
+                    <p class="carte-info"><img src="icons/info.svg" alt="">Mâle · 1 an</p>
+                    <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis décembre 2026</p>
+                </div>
             </article>
         </section>
     </main>

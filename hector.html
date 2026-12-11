@@ -3,12 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Hector — Les Grands Prés</title>
 </head>
 <body>
     <header>
-        <a href="index.html">Les Grands Prés</a>
-        <nav>
+        <a class="header-brand" href="index.html">
+            <img class="logo-coeur" src="icons/logo-coeur.svg" alt="">
+            <span class="header-titre">Les Grands Prés</span>
+        </a>
+        <button class="menu-button" type="button" popovertarget="menu-principal" aria-label="Ouvrir ou fermer le menu">
+            <img class="menu-icon" src="icons/menu.svg" alt="">
+        </button>
+        <nav id="menu-principal" class="menu-popover" popover>
             <a href="animaux.html">Les animaux</a>
             <a href="le-refuge.html">Le refuge</a>
             <a href="contact.html">Contact</a>
@@ -70,12 +77,14 @@
 
         <section>
             <h2>Un autre compagnon ?</h2>
-            <article>
-                <p>Chienne</p>
-                <h3><a href="gaia.html">Gaïa</a></h3>
-                <p>Femelle · 4 ans</p>
-                <p>Au refuge depuis septembre 2026</p>
-                <img src="medias/item-1-gaia.jpg" alt="Une chienne croisée berger, regard doux">
+            <article class="carte-animal">
+                <img class="carte-image" src="medias/item-1-gaia.jpg" alt="Une chienne croisée berger, regard doux">
+                <div class="carte-contenu">
+                    <p class="tag">Chienne</p>
+                    <h3><a href="gaia.html">Gaïa</a></h3>
+                    <p class="carte-info"><img src="icons/info.svg" alt="">Femelle · 4 ans</p>
+                    <p class="carte-info"><img src="icons/calendrier.svg" alt="">Au refuge depuis septembre 2026</p>
+                </div>
             </article>
         </section>
     </main>

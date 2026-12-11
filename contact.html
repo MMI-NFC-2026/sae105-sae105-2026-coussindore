@@ -3,12 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Contact — Les Grands Prés</title>
 </head>
 <body>
     <header>
-        <a href="index.html">Les Grands Prés</a>
-        <nav>
+        <a class="header-brand" href="index.html">
+            <img class="logo-coeur" src="icons/logo-coeur.svg" alt="">
+            <span class="header-titre">Les Grands Prés</span>
+        </a>
+        <button class="menu-button" type="button" popovertarget="menu-principal" aria-label="Ouvrir ou fermer le menu">
+            <img class="menu-icon" src="icons/menu.svg" alt="">
+        </button>
+        <nav id="menu-principal" class="menu-popover" popover>
             <a href="animaux.html">Les animaux</a>
             <a href="le-refuge.html">Le refuge</a>
             <a href="contact.html">Contact</a>

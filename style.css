@@ -1,0 +1,293 @@
+/* 1. Variables
+   -------------------------------------------------------------------------- */
+/* Charte */
+:root {
+  /* Mode 1 */
+  /* color */
+  --color-accent: #ffe600;
+  --color-accent---cta: #d0182a;
+  --color-background: #ffffff;
+  --color-background-accent: #f1f1ee;
+  --color-background-footer: #0d0d0d;
+  --color-check-mark: #1d3fd1;
+  --color-text-description: #4a4a4a;
+  /* number */
+  --gap-carte-atelier: 0.5rem;
+  --gap-hero: 1rem;
+  --gap-carte: 1.25rem;
+  --gap-article: 1.5rem;
+  --text-description: 0.875rem;
+  --text-corps: 1rem;
+  --text-header: 1.25rem;
+  --text-hero: 1.25rem;
+  --text-titre-4: 1.25rem;
+  --text-titre-3: 1.75rem;
+  --text-titre-2: 2.5rem;
+  --text-titre-1: 3.5rem;
+  /* string */
+  --font-text: Barlow;
+  --font-titre: Barlow Condensed;
+  --graisse-corps: 400;
+  --graisse-text-tags: 700;
+  --graisse-titre-1: 800;
+  --graisse-titre-2: 800;
+  --graisse-titre-3: 600;
+  --graisse-titre-4: 600;
+}
+
+/* 2. Bases
+   -------------------------------------------------------------------------- */
+body {
+  font-family: var(--font-text), sans-serif;
+}
+
+.text-basique {
+  font-family: var(--font-text), sans-serif;
+  font-weight: var(--graisse-corps);
+  font-size: var(--text-corps);
+  line-height: 1.5;
+  color: var(--color-background-footer);
+}
+
+.lien-text-basique {
+  font-family: var(--font-text), sans-serif;
+  font-weight: var(--graisse-corps);
+  font-size: var(--text-corps);
+  line-height: 1.5;
+  color: var(--color-background);
+  text-decoration: none;
+}
+
+.text-footer {
+  font-family: var(--font-text), sans-serif;
+  font-weight: var(--graisse-corps);
+  font-size: var(--text-corps);
+  line-height: 1.5;
+  color: var(--color-background);
+}
+
+h1 {
+  font-family: var(--font-titre);
+  font-weight: var(--graisse-titre-1);
+  font-size: var(--text-titre-1);
+  line-height: 1.2;
+  color: var(--color-background);
+}
+h2 {
+  font-family: var(--font-titre);
+  font-weight: var(--graisse-titre-2);
+  font-size: var(--text-titre-2);
+  line-height: 1.2;
+  color: var(--color-background-footer);
+}
+h3 {
+  font-family: var(--font-titre);
+  font-weight: var(--graisse-titre-3);
+  font-size: var(--text-titre-3);
+  line-height: 1.2;
+  color: var(--color-background-footer);
+}
+h4 {
+  font-family: var(--font-titre);
+  font-weight: var(--graisse-titre-4);
+  font-size: var(--text-titre-4);
+  line-height: 1.2;
+  color: var(--color-background-footer);
+}
+
+header {
+width: 100%;
+height: 64px;
+   position: relative;
+   background-color: #fff;
+border-bottom: 1px solid #0d0d0d;
+box-sizing: border-box;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0px 12px 0px 20px;
+gap: 20px;
+text-align: left;
+font-size: 20px;
+color: #0d0d0d;
+font-family: 'Barlow Condensed';
+}
+
+.header-titre {
+  margin: 0;
+  font-weight: 600;
+}
+
+.header-brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--gap-hero);
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu-icon {
+  display: block;
+  height: 48px;
+  width: 48px;
+}
+
+.menu-button {
+  display: flex;
+  height: 48px;
+  width: 48px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-popover {
+  position: fixed;
+  inset: 4.5rem 0.75rem auto auto;
+  margin: 0;
+  padding: var(--gap-hero);
+  border: 1px solid var(--color-background-accent);
+  background-color: var(--color-background);
+  color: var(--color-background-footer);
+}
+
+.menu-popover a {
+  display: block;
+  padding: var(--gap-carte-atelier);
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu-popover a:hover,
+.menu-popover a:focus-visible {
+  background-color: var(--color-background-accent);
+}
+
+.logo-coeur {
+  display: block;
+  height: 24px;
+  width: 24px;
+  flex-shrink: 0;
+  position: relative;
+  color: var(--color-accent---cta);
+}
+
+.carte-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background-color: var(--color-background-accent);
+}
+
+.carte-animal {
+  width: 100%;
+  max-width: 620px;
+  overflow: hidden;
+  border: 2px solid var(--color-background-footer);
+  background-color: var(--color-background);
+}
+
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+  gap: var(--gap-article);
+}
+
+.carte-contenu {
+  display: grid;
+  gap: var(--gap-article);
+  padding: 2rem;
+}
+
+.carte-contenu > * {
+  margin: 0;
+}
+
+.carte-contenu h2,
+.carte-contenu h3,
+.carte-contenu h4 {
+  font-size: var(--text-titre-3);
+  font-weight: var(--graisse-titre-3);
+}
+
+.carte-contenu h2 a,
+.carte-contenu h3 a,
+.carte-contenu h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.carte-info {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-hero);
+  color: var(--color-text-description);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.carte-info img {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.tag {
+  display: inline-flex;
+  width: fit-content;
+  min-width: 10rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-background-footer);
+  font-family: var(--font-text), sans-serif;
+  font-size: var(--text-header);
+  font-weight: var(--graisse-text-tags);
+  text-transform: uppercase;
+}
+
+footer {
+width: auto;
+position: relative;
+background-color: #0d0d0d;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 32px 20px 24px;
+box-sizing: border-box;
+gap: 20px;
+text-align: left;
+font-size: 16px;
+color: var(--color-background);
+font-family: Barlow;
+}
+
+.footer-nav {
+position: relative;
+width: 100%;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 12px;
+text-align: left;
+font-size: 16px;
+color: var(--color-background);
+font-family: Barlow;
+}
+/* 3. Blocs
+   -------------------------------------------------------------------------- */
+
+/* 4. Utilitaires
+   -------------------------------------------------------------------------- */
+
