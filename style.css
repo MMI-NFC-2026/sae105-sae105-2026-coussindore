@@ -202,6 +202,10 @@ body:has(.menu-popover:popover-open) {
   overflow: hidden;
 }
 
+body:has(.visionneuse-photo[open]) {
+  overflow: hidden;
+}
+
 .menu-popover:popover-open {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -944,6 +948,7 @@ footer .logo-coeur {
 }
 
 .fiche-animal-hero {
+  position: relative;
   min-height: 27.5rem;
   padding: var(--gap-carte);
   background-image:
@@ -954,6 +959,22 @@ footer .logo-coeur {
       color-mix(in srgb, var(--color-background-footer) 90%, transparent) 100%
     ),
     var(--photo-fiche-animal, url("medias/item-1-gaia.jpg"));
+}
+
+.photo-hero-trigger {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.fiche-animal-hero > *:not(.photo-hero-trigger):not(.visually-hidden) {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .fiche-animal-hero h1 {
@@ -1063,6 +1084,104 @@ footer .logo-coeur {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
+}
+
+.photo-zoom-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.photo-zoom-trigger:focus-visible,
+.photo-hero-trigger:focus-visible {
+  outline: 3px solid var(--color-accent---cta);
+  outline-offset: 3px;
+}
+
+.visionneuse-photo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--gap-carte);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 0;
+  background-color: var(--color-background-footer);
+  color: var(--color-background);
+}
+
+.visionneuse-photo[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--gap-hero);
+}
+
+.visionneuse-photo::backdrop {
+  background-color: var(--color-background-footer);
+}
+
+.visionneuse-photo-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap-hero);
+}
+
+.visionneuse-photo-actions button {
+  display: grid;
+  width: calc(var(--text-titre-2) + var(--gap-carte-atelier));
+  height: calc(var(--text-titre-2) + var(--gap-carte-atelier));
+  place-items: center;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.visionneuse-photo-actions button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.visionneuse-photo-actions svg {
+  width: var(--text-header);
+  height: var(--text-header);
+}
+
+.visionneuse-photo-figure {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  gap: var(--gap-hero);
+  margin: 0;
+}
+
+.visionneuse-photo-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 10rem);
+  max-height: calc(100dvh - 10rem);
+  object-fit: contain;
+}
+
+.visionneuse-photo-figure figcaption {
+  max-width: min(100%, 40rem);
+  margin: 0;
+  color: var(--color-background);
+  font-size: var(--text-header);
+  text-align: center;
 }
 
 .page-animal .carte-contenu {
